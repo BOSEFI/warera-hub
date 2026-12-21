@@ -1,0 +1,31 @@
+name: update-and-deploy
+on:
+  schedule: [{ cron: '*/15 * * * *' }]
+  workflow_dispatch:
+  push: { branches: [main] }
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: hub, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: { name: github-pages, url: '${{ steps.dep.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/update.mjs
+        env: { WARERA_API_KEY: '${{ secrets.WARERA_API_KEY }}' }
+        continue-on-error: true
+      - name: Save data
+        run: |
+          git config user.name "warera-hub-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data
+          git diff --cached --quiet || (git commit -m "data update" && git pull --rebase -q && git push)
+      - name: Build site folder
+        run: mkdir _site && cp -r *.html assets data _site/ && rm -rf _site/data/state
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: dep
+        uses: actions/deploy-pages@v4
