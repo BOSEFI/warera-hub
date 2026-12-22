@@ -21,6 +21,7 @@ jobs:
         run: |
           git config user.name "warera-hub-bot"
           git config user.email "bot@users.noreply.github.com"
+          mkdir -p data
           git add -A data
           git diff --cached --quiet || (git commit -m "data update" && git pull --rebase -q && git push)
       - name: Build site folder
