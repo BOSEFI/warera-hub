@@ -51,14 +51,21 @@ async function userNames(ids, cap = 600) {
   const miss = [...new Set(ids.filter((i) => HEX.test(i || '') && !names[i]))].slice(0, cap);
   if (miss.length) {
     const res = await batch('user.getUserLite', miss.map((userId) => ({ userId })));
-    res.forEach((u, i) => { if (u && u.username) { names[miss[i]] = u.username; namesDirty = true; } });
+    res.forEach((u, i) => { names[miss[i]] = u && u.username ? u.username : ' '; namesDirty = true; });
   }
 }
+const saveNames = () => { if (namesDirty) { wr('data/state/names.json', names); namesDirty = false; } };
+const hasC = (i) => C[i] && C[i].name;
 async function ensureCountries(ids) {
-  const miss = [...new Set(ids.filter((i) => i && !C[i]))].slice(0, 60);
-  if (!miss.length) return;
-  const res = await batch('country.getCountryById', miss.map((countryId) => ({ countryId })));
-  res.forEach((c, i) => { if (c) C[miss[i]] = baseCountry(c, miss[i]); });
+  for (let round = 0; round < 3; round++) {
+    const miss = [...new Set(ids.filter((i) => i && !hasC(i)))].slice(0, 150);
+    if (!miss.length) return;
+    const res = await batch('country.getCountryById', miss.map((countryId) => ({ countryId })));
+    res.forEach((c, i) => { if (c) C[miss[i]] = baseCountry(c, miss[i]); });
+    if (!res.some(Boolean)) break;
+  }
+  const bad = [...new Set(ids.filter((i) => i && !hasC(i)))];
+  if (bad.length) status.unresolvedCountries = [...new Set([...(status.unresolvedCountries || []), ...bad])].slice(0, 30);
 }
 const rk = (c, k) => { const r = pick(c, ['rankings.' + k]); return r ? { v: r.value, r: r.rank } : null; };
 function baseCountry(c, id) {
@@ -81,6 +88,8 @@ await step('countries', async () => {
   if (ids.length < 2) throw new Error('country list too short: ' + ids.length);
   const full = await batch('country.getCountryById', ids.map((countryId) => ({ countryId })));
   full.forEach((c, i) => { if (c) C[ids[i]] = baseCountry(c, ids[i]); });
+  const failed = ids.filter((i) => !C[i]); if (failed.length) status.countryFetchFailed = failed.slice(0, 30);
+  const ly = full[ids.indexOf(LIBYA)]; if (ly) wr('data/sample_country.json', ly);
   const gov = await batch('government.getByCountryId', ids.map((countryId) => ({ countryId })));
   const people = [];
   gov.forEach((g) => { if (g) people.push(g.president, g.vicePresident, ...(g.ministers || []).map((m) => m.user)); });
@@ -100,6 +109,7 @@ await step('countries', async () => {
   return `${Object.keys(C).length} countries`;
 });
 
+let battlesNow = [], endedNow = [];
 // ---------- 2. battles ----------
 const endedShape = (b) => ({
   id: b._id, type: b.type, att: pick(b, ['attacker.country']), def: pick(b, ['defender.country']),
@@ -121,15 +131,27 @@ await step('battles', async () => {
   const items = await pages({ isActive: true }, 8, 30);
   await ensureCountries(items.flatMap((b) => [pick(b, ['attacker.country']), pick(b, ['defender.country'])]));
   const agg = (hits) => { const m = {}; for (const h of hits || []) if (h && h.user && !h.isMissed) m[h.user] = (m[h.user] || 0) + (h.damages || 0); return m; };
-  const hit = items.map((b) => ({ a: agg(pick(b, ['currentRound.attacker.lastHits'], [])), d: agg(pick(b, ['currentRound.defender.lastHits'], [])) }));
-  await userNames(hit.flatMap((h) => [...Object.keys(h.a), ...Object.keys(h.d)]), 400);
-  const top = (m) => Object.entries(m).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([id, dmg]) => ({ id, name: names[id] || null, dmg }));
+  const recent = items.map((b) => ({ a: agg(pick(b, ['currentRound.attacker.lastHits'], [])), d: agg(pick(b, ['currentRound.defender.lastHits'], [])) }));
+  const best = (m) => { const e = Object.entries(m).sort((x, y) => y[1] - x[1])[0]; return e ? { id: e[0], dmg: e[1] } : null; };
+  // real top damage per side from the battle ranking (endpoint name/inputs unverified, falls back to recent hits)
+  const real = {}; let src = 'recent hits';
+  try {
+    const inputs = []; items.forEach((b) => ['attacker', 'defender'].forEach((side) => inputs.push({ battleId: b._id, dataType: 'damage', type: 'user', side })));
+    const res = await batch('battleRanking.getRanking', inputs);
+    res.forEach((r, i) => { const x = listOf(r)[0]; const id = x && (x.user || x._id || x.id); if (id) { (real[items[i >> 1]._id] ||= {})[i % 2 ? 'def' : 'att'] = { id, dmg: Number(x.value ?? x.damages ?? x.damage) || 0 }; } });
+    if (Object.keys(real).length) src = 'battle ranking';
+  } catch (e) { status.battleRanking = e.message; }
+  status.topDamageSource = src;
+  const tops = items.map((b, i) => ({ att: (real[b._id] && real[b._id].att) || best(recent[i].a), def: (real[b._id] && real[b._id].def) || best(recent[i].d) }));
+  await userNames(tops.flatMap((t) => [t.att && t.att.id, t.def && t.def.id].filter(Boolean)), 400);
+  const nm = (x) => (x ? { ...x, name: names[x.id] && names[x.id].trim() ? names[x.id] : null } : null);
   const battles = items.map((b, i) => ({
     ...endedShape(b), attDmg: pick(b, ['currentRound.attacker.damages'], 0), defDmg: pick(b, ['currentRound.defender.damages'], 0),
     attPts: pick(b, ['currentRound.attacker.points'], 0), defPts: pick(b, ['currentRound.defender.points'], 0),
     roundsToWin: b.roundsToWin ?? null, round: pick(b, ['currentRound.number'], null),
-    hitters: { att: top(hit[i].a), def: top(hit[i].d) },
+    top: { att: nm(tops[i].att), def: nm(tops[i].def) },
   }));
+  battlesNow = battles;
   wr('data/battles.json', { updated: now, battles });
   return `${battles.length} active`;
 });
@@ -138,7 +160,8 @@ await step('archive', async () => {
   const gl = await pages({ isActive: false }, 3, 30);
   await ensureCountries([...ly, ...gl].flatMap((b) => [pick(b, ['attacker.country']), pick(b, ['defender.country'])]));
   wr('data/archive_ly.json', { updated: now, battles: ly.map(endedShape) });
-  wr('data/archive.json', { updated: now, battles: gl.map(endedShape) });
+  endedNow = gl.map(endedShape);
+  wr('data/archive.json', { updated: now, battles: endedNow });
   return `${ly.length} Libya, ${gl.length} global`;
 });
 
@@ -213,8 +236,8 @@ await step('rankings', async () => {
   const lists = {}, failed = {};
   for (const t of types) {
     try {
-      const d = await trpc('ranking.getRanking', { rankingType: t, limit: 50 });
-      lists[t] = listOf(d).slice(0, 50).map((x, i) => ({ id: x.user || x.mu || x.country || x._id || x.id || null, value: x.value ?? pick(x, ['stats.value']), rank: x.rank ?? i + 1 }));
+      let d; for (const lim of [200, 100, 50]) { try { d = await trpc('ranking.getRanking', { rankingType: t, limit: lim }); break; } catch (e) { if (lim === 50) throw e; } }
+      lists[t] = listOf(d).slice(0, 200).map((x, i) => ({ id: x.user || x.mu || x.country || x._id || x.id || null, value: x.value ?? pick(x, ['stats.value']), rank: x.rank ?? i + 1 }));
     } catch (e) { failed[t] = e.message; }
   }
   const uids = Object.entries(lists).filter(([t]) => t.startsWith('user')).flatMap(([, l]) => l.map((x) => x.id));
@@ -236,14 +259,80 @@ await step('market', async () => {
   const avg = {};
   for (const k of Object.keys(cur)) { const v = hist.map((h) => h.p[k]).filter((x) => typeof x === 'number'); if (v.length) avg[k] = v.reduce((a, b) => a + b, 0) / v.length; }
   const rows = Object.keys(cur).filter((k) => avg[k]).map((k) => ({ item: k, price: cur[k], avg: avg[k], dev: (cur[k] - avg[k]) / avg[k] }));
-  wr('data/market.json', { updated: now, samples: hist.length, warming: hist.length < 6,
+  const old = hist.filter((h) => now - h.t >= 6 * 3600e3).pop();
+  const mv = old ? Object.keys(cur).filter((k) => typeof old.p[k] === 'number' && old.p[k] > 0).map((k) => ({ item: k, price: cur[k], before: old.p[k], change: (cur[k] - old.p[k]) / old.p[k] })) : [];
+  const up = mv.filter((x) => x.change > 0).sort((a, b) => b.change - a.change).slice(0, 10), down = mv.filter((x) => x.change < 0).sort((a, b) => a.change - b.change).slice(0, 10);
+  let traded = null;
+  for (const tt of ['trading', 'itemMarket', 'market', 'trade']) {
+    try {
+      const l = listOf(await trpc('transaction.getPaginatedTransactions', { transactionType: tt, limit: 100 })), m = {};
+      for (const x of l) { const k = x.itemCode || x.item || x.code; if (k) m[k] = (m[k] || 0) + (Number(x.quantity) || 1); }
+      if (Object.keys(m).length) { traded = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([item, qty]) => ({ item, qty })); status.tradeType = tt; break; }
+    } catch (e) { /* try the next name */ }
+  }
+  wr('data/market.json', { updated: now, samples: hist.length, warming: hist.length < 6, up, down, traded, hoursBack: old ? Math.round((now - old.t) / 3600e3) : null,
     buy: rows.filter((r) => r.dev <= -0.04).sort((a, b) => a.dev - b.dev).slice(0, 10), sell: rows.filter((r) => r.dev >= 0.04).sort((a, b) => b.dev - a.dev).slice(0, 10), prices: cur });
   return `${Object.keys(cur).length} items, ${hist.length} samples`;
 });
 
+// ---------- 6. all-player index (time-boxed, continues over several runs) ----------
+await step('players', async () => {
+  const T0 = Date.now(), BUDGET = 330000;
+  const idx = rd('data/state/index.json', {});
+  const cids = Object.keys(C).sort((a, b) => ((idx[a] && idx[a].at) || 0) - ((idx[b] && idx[b].at) || 0));
+  let listed = 0;
+  for (const cid of cids) {
+    if (Date.now() - T0 > BUDGET * 0.45) break;
+    if (idx[cid] && now - idx[cid].at < 24 * 3600e3) continue;
+    const all = []; let cursor;
+    for (let i = 0; i < 80; i++) {
+      const d = await trpc('user.getUsersByCountry', { countryId: cid, limit: 100, ...(cursor ? { cursor } : {}) });
+      all.push(...listOf(d).map((u) => (typeof u === 'string' ? u : u && u._id)).filter(Boolean));
+      cursor = d && d.nextCursor; if (!cursor) break;
+    }
+    idx[cid] = { ids: [...new Set(all)], at: now }; listed++;
+  }
+  wr('data/state/index.json', idx);
+  const need = Object.values(idx).flatMap((e) => e.ids).filter((i) => !names[i]);
+  let done = 0;
+  for (let i = 0; i < need.length && Date.now() - T0 < BUDGET; i += 250) { await userNames(need.slice(i, i + 250), 250); done += Math.min(250, need.length - i); saveNames(); }
+  const out = []; let total = 0;
+  for (const [cid, e] of Object.entries(idx)) for (const id of e.ids) { total++; if (names[id] && names[id].trim()) out.push([id, names[id], cid]); }
+  wr('data/players.json', { updated: now, total, players: out });
+  return `${out.length}/${total} players named, ${need.length - done} names left, ${listed} countries re-listed`;
+});
+
+// ---------- 7. timeline events (found by comparing with the previous run) ----------
+await step('events', async () => {
+  const prev = rd('data/state/prev.json', null);
+  const cur = { c: {}, b: {} };
+  for (const c of Object.values(C)) if (c.name) cur.c[c.id] = { a: c.alliance ? c.alliance.id : null, an: c.alliance ? c.alliance.name : null, w: c.wars || [], al: c.allies || [], g: c.gov || null, p: c.president ? c.president.id : null };
+  battlesNow.forEach((b) => { cur.b[b.id] = { a: b.att, d: b.def }; });
+  const evs = rd('data/events.json', { events: [] }).events.filter((e) => now - e.t < 14 * 86400e3);
+  if (prev && Object.keys(cur.c).length > 0.8 * Object.keys(prev.c).length) {
+    const seen = new Set(), pair = (k, a, b) => { const key = k + [a, b].sort().join(); if (seen.has(key)) return false; seen.add(key); return true; };
+    const add = (e) => evs.push({ t: now, ...e });
+    for (const [id, c] of Object.entries(cur.c)) {
+      const p = prev.c[id]; if (!p) continue;
+      if (p.a !== c.a) add(c.a ? { k: 'alliance_join', c: id, n: c.an } : { k: 'alliance_leave', c: id, n: p.an });
+      for (const o of c.w.filter((x) => !p.w.includes(x))) if (pair('w+', id, o)) add({ k: 'war_start', c: id, o });
+      for (const o of p.w.filter((x) => !c.w.includes(x))) if (pair('w-', id, o)) add({ k: 'war_end', c: id, o });
+      for (const o of c.al.filter((x) => !p.al.includes(x))) if (pair('a+', id, o)) add({ k: 'ally_new', c: id, o });
+      for (const o of p.al.filter((x) => !c.al.includes(x))) if (pair('a-', id, o)) add({ k: 'ally_end', c: id, o });
+      if (p.g && c.g && p.g !== c.g) add({ k: 'gov_type', c: id, from: p.g, to: c.g });
+      if (p.p && c.p && p.p !== c.p) add({ k: 'president', c: id, u: names[c.p] && names[c.p].trim() ? names[c.p] : null });
+    }
+    for (const [id, b] of Object.entries(cur.b)) if (!prev.b[id]) add({ k: 'battle_start', a: b.a, d: b.d, id });
+    for (const [id, b] of Object.entries(prev.b)) if (!cur.b[id]) { const e = endedNow.find((x) => x.id === id); add({ k: 'battle_end', a: b.a, d: b.d, id, w: e && e.wonBy ? (e.wonBy === 'attacker' ? b.a : b.d) : null }); }
+  }
+  wr('data/state/prev.json', cur);
+  wr('data/events.json', { updated: now, events: evs.slice(-800) });
+  return `${evs.length} events kept`;
+});
+
 // ---------- write shared files ----------
 if (Object.keys(C).length) wr('data/countries.json', { updated: now, countries: C });
-if (namesDirty) wr('data/state/names.json', names);
+saveNames();
 // drop the Libya-only caches' bulk from the public status
 wr('data/status.json', status);
 console.log(JSON.stringify(status.steps, null, 1));
