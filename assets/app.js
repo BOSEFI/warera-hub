@@ -17,6 +17,11 @@ mus_t:"الوحدات العسكرية",mus_libya:"وحدات المواطنين
 market_t:"السوق: ماذا نشتري وماذا نبيع",market_d:"التوصيات مبنية على انحراف السعر الحالي عن متوسطه. ليست نصيحة مالية.",buy:"يُنصح بالشراء (أقل من المتوسط)",sell:"يُنصح بالبيع (أعلى من المتوسط)",c_item:"السلعة",c_price:"السعر",c_avg:"المتوسط",c_devn:"الانحراف",warming:"ما زلنا نجمع تاريخ الأسعار. التوصيات تظهر بعد ساعات قليلة.",all_prices:"كل الأسعار",
 libya_t:"قسم ليبيا",tab_dmg:"ضرر اللاعبين اليومي",tab_don:"التبرعات اليومية",tab_mu:"ضرر الوحدات اليومي",tab_lb:"معارك ليبيا",tab_ar:"الأرشيف",board_d:"الأضرار والتبرعات تُحسب منذ بداية اليوم (UTC). الخطة تُستنتج من المهارات.",citizens:"مواطن",c_dmg:"الضرر اليوم",c_don:"التبرعات اليوم",war:"حرب",eco:"اقتصاد",hybrid:"هجين",don_na:"بيانات التبرعات غير متاحة",empty_board:"لم تُبنَ البيانات بعد.",
 won_l:"فوز",lost_l:"خسارة",att_role:"هجوم",def_role:"دفاع",load_more:"عرض المزيد",open_battle:"فتح المعركة",gallery:"معرض الصور",nav_history:"تاريخ ليبيا",nav_learn:"تعلم اللعبة",watch:"شاهد الشرح على يوتيوب",
+sort_all:"كل المعارك",sort_latest:"أحدث المعارك",sort_oldest:"أقدم المعارك",sort_top:"أكبر المعارك",top_damage:"أعلى ضرر",unknown:"غير معروفة",
+c_pop2:"السكان النشطون",c_weekly:"ضرر الأسبوع",c_total:"الضرر الكلي",ord_top:"الأعلى",ord_low:"الأدنى",sugg:"اقتراحات",c_country2:"الدولة",players_n:"لاعب في الفهرس",
+tl_t:"الجدول الزمني",tl_d:"أحداث تجري الآن في أنحاء الخريطة",tl_alliances:"التحالفات",tl_wars:"الحروب",tl_battles:"المعارك",tl_gov:"الحكومات",events:"حدث",today:"اليوم",yesterday:"أمس",no_events:"لا أحداث بعد. تظهر الأحداث بعد التحديث التالي.",
+ev_alliance_join:"انضمت {c} إلى {n}",ev_alliance_join0:"انضمت {c} إلى تحالف",ev_alliance_leave:"غادرت {c} {n}",ev_alliance_leave0:"غادرت {c} التحالف",ev_ally_new:"{c} و{o} أصبحتا حليفتين",ev_ally_end:"انتهى التحالف بين {c} و{o}",ev_war_start:"{c} في حرب مع {o}",ev_war_end:"انتهت الحرب بين {c} و{o}",ev_gov_type:"{c} غيّرت نظام الحكم إلى {to}",ev_president:"{u} أصبح رئيس {c}",ev_president0:"رئيس جديد لـ {c}",ev_battle_start:"{c} تهاجم {o}",ev_battle_end:"انتهت معركة {c} ضد {o}",ev_battle_end_w:"{w} فازت في معركة {c} ضد {o}",
+mk_up:"أكثر ارتفاعاً في السعر",mk_down:"أكثر انخفاضاً في السعر",mk_traded:"الأكثر تداولاً مؤخراً",mk_change:"التغيّر",mk_hours:"مقارنة بقبل {h} ساعة",mk_need:"نجمع تاريخ الأسعار. يظهر التغيّر بعد 6 ساعات.",c_qty:"الكمية",
 hist_t:"تاريخ ليبيا في WarEra",learn_t:"تعلم اللعبة",hist:CONTENT.ar.hist,ov:CONTENT.ar.ov},
 en:{site:"WarEra Hub",switch:"العربية",nav_home:"Home",nav_battles:"Battles",nav_countries:"Countries",nav_players:"Players",nav_mus:"Units",nav_market:"Market",nav_libya:"Libya",
 live:"Live",updated:"Updated",stale:"Data is old",error:"Could not load data",loading:"Loading...",none:"None",
@@ -34,6 +39,11 @@ mus_t:"Military Units",mus_libya:"Units of Libyan citizens",c_mu:"Unit",c_member
 market_t:"Market: what to buy and sell",market_d:"Recommendations compare the current price with its recent average. Not financial advice.",buy:"Recommended to buy (below average)",sell:"Recommended to sell (above average)",c_item:"Item",c_price:"Price",c_avg:"Average",c_devn:"Deviation",warming:"Still collecting price history. Recommendations appear after a few hours.",all_prices:"All prices",
 libya_t:"Libya Section",tab_dmg:"Daily player damage",tab_don:"Daily donations",tab_mu:"Daily unit damage",tab_lb:"Libya battles",tab_ar:"Archive",board_d:"Damage and donations count from the start of the day (UTC). Build is inferred from skills.",citizens:"citizens",c_dmg:"Damage today",c_don:"Donations today",war:"War",eco:"Eco",hybrid:"Hybrid",don_na:"Donation data unavailable",empty_board:"Data not built yet.",
 won_l:"Won",lost_l:"Lost",att_role:"Attacking",def_role:"Defending",load_more:"Load more",open_battle:"Open battle",gallery:"Gallery",nav_history:"Libya's history",nav_learn:"Learn the game",watch:"Watch the explainer on YouTube",
+sort_all:"All battles",sort_latest:"Latest battles",sort_oldest:"Oldest battles",sort_top:"Top battles",top_damage:"Top damage",unknown:"Unknown",
+c_pop2:"Active population",c_weekly:"Weekly damage",c_total:"Total damage",ord_top:"Top",ord_low:"Lower",sugg:"Suggestions",c_country2:"Country",players_n:"players indexed",
+tl_t:"Timeline",tl_d:"Live feed of what's happening across the map",tl_alliances:"Alliances",tl_wars:"Wars",tl_battles:"Battles",tl_gov:"Governments",events:"events",today:"Today",yesterday:"Yesterday",no_events:"No events yet. They appear after the next update.",
+ev_alliance_join:"{c} joined {n}",ev_alliance_join0:"{c} joined an alliance",ev_alliance_leave:"{c} left {n}",ev_alliance_leave0:"{c} left its alliance",ev_ally_new:"{c} and {o} became allies",ev_ally_end:"{c} and {o} are no longer allies",ev_war_start:"{c} is at war with {o}",ev_war_end:"The war between {c} and {o} ended",ev_gov_type:"{c} changed its government to {to}",ev_president:"{u} became president of {c}",ev_president0:"{c} has a new president",ev_battle_start:"{c} attacked {o}",ev_battle_end:"The battle of {c} vs {o} ended",ev_battle_end_w:"{w} won the battle of {c} vs {o}",
+mk_up:"Biggest price rises",mk_down:"Biggest price drops",mk_traded:"Most traded recently",mk_change:"Change",mk_hours:"vs {h} hours ago",mk_need:"Collecting price history. Changes appear after 6 hours.",c_qty:"Quantity",
 hist_t:"Libya's History in WarEra",learn_t:"Learn the Game",hist:CONTENT.en.hist,ov:CONTENT.en.ov}};
 let lang='ar';try{lang=localStorage.getItem('wh_lang')||'ar'}catch(e){}
 const t=k=>I18N[lang][k]??k;
@@ -47,7 +57,7 @@ const mine=()=>{try{return localStorage.getItem('wh_country')||'all'}catch(e){re
 const setMine=v=>{try{localStorage.setItem('wh_country',v)}catch(e){}};
 
 let D={},CT={};
-const cn=id=>(CT[id]&&CT[id].name)||'?', cc=id=>(CT[id]&&CT[id].code)||'';
+const cn=id=>(CT[id]&&CT[id].name)||(t('unknown')+(id?' #'+String(id).slice(-4):'')), cc=id=>(CT[id]&&CT[id].code)||'';
 const cLink=id=>CT[id]?`<a href="country.html?c=${id}">${flag(cc(id))}${esc(cn(id))}</a>`:'?';
 async function load(n){const r=await fetch('data/'+n+'.json?_='+Math.floor(Date.now()/30000));if(!r.ok)throw new Error(n+' '+r.status);return r.json()}
 let lastStatus=null;
@@ -68,53 +78,81 @@ const dateOnly=ts=>ts?new Date(ts).toLocaleDateString('en-GB'):'—';
 const gameLink=id=>HEX.test(String(id))?`https://app.warera.io/battle/${id}`:'#';
 const alliesOf=id=>new Set((CT[id]&&CT[id].allies)||[]);
 
-function hitters(list){return list&&list.length?list.map(h=>uLink(h.id,h.name)+' '+fmt(h.dmg)).join(' · '):'—'}
-function battleCard(b,sel){
- let tag='',cls='';
- if(sel&&sel!=='all'){if(b.att===sel||b.def===sel){tag=`<span class="tag">${t('involved')}</span>`;cls='mine'}else{const al=alliesOf(sel);if(al.has(b.att)||al.has(b.def)){tag=`<span class="tag">${t('ally')}</span>`;cls='mine'}}}
- return `<div class="battle ${cls}"><div class="bh"><span>#${esc(String(b.id).slice(-4).toUpperCase())}${b.round?` · ${t('round')} ${esc(b.round)}`:''} ${tag}</span><a href="${gameLink(b.id)}" target="_blank" rel="noopener">${t('open_game')}</a></div>
- <div class="bb"><div class="side att"><div class="n">${flag(cc(b.att))}<span>${esc(cn(b.att))}</span></div><div class="role">${t('attacker')}</div><div class="s">${fmt(b.attDmg)}</div><div class="note">${t('points')}: ${fmt(b.attPts)}</div></div>
- <div class="vs"><div class="score"><span class="att">${fmt(b.attWon)}</span><i>-</i><span class="def">${fmt(b.defWon)}</span></div><div class="note">${t('rounds')}</div></div>
- <div class="side def"><div class="n">${flag(cc(b.def))}<span>${esc(cn(b.def))}</span></div><div class="role">${t('defender')}</div><div class="s">${fmt(b.defDmg)}</div><div class="note">${t('points')}: ${fmt(b.defPts)}</div></div></div>
- ${b.startedAt?`<div class="clock">⏱ ${t('started')} ${ago(b.startedAt)}</div>`:''}
- ${b.hitters&&(b.hitters.att.length||b.hitters.def.length)?`<div class="hit">${t('top_hits')}: <span style="color:var(--att)">${hitters(b.hitters.att)}</span> | <span style="color:var(--def)">${hitters(b.hitters.def)}</span></div>`:''}</div>`}
-function filterBattles(list,sel){
- const al=sel&&sel!=='all'?alliesOf(sel):null;
- let r=list.slice();
- const inv=b=>al&&(b.att===sel||b.def===sel||al.has(b.att)||al.has(b.def));
- if(al&&!lastShowAll)r=r.filter(inv);
- return r.sort((a,b)=>(inv(b)-inv(a))||((b.attDmg+b.defDmg)-(a.attDmg+a.defDmg)))}
-let lastShowAll=false;
+const topLine=x=>x?`${uLink(x.id,x.name)} <b>${fmt(x.dmg)}</b>`:'—';
+function battleCard(b){
+ const tp=b.top||{};
+ return `<div class="battle"><div class="bh"><span>#${esc(String(b.id).slice(-4).toUpperCase())}${b.round?` · ${t('round')} ${esc(b.round)}`:''}</span><a href="${gameLink(b.id)}" target="_blank" rel="noopener">${t('open_game')}</a></div>
+ <div class="bb"><div class="side att"><div class="n">${flag(cc(b.att))}<span>${esc(cn(b.att))}</span></div><div class="note">${t('points')}: ${fmt(b.attPts)}</div><div class="role">${t('attacker')}</div><div class="s">${fmt(b.attDmg)}</div><div class="td">${t('top_damage')}: ${topLine(tp.att)}</div></div>
+ <div class="vs"><div class="score"><span class="att">${fmt(b.attWon)}</span><i>-</i><span class="def">${fmt(b.defWon)}</span></div><div class="note">${t('rounds')}</div>${b.startedAt?`<div class="clock">⏱ ${t('started')} ${ago(b.startedAt)}</div>`:''}</div>
+ <div class="side def"><div class="n">${flag(cc(b.def))}<span>${esc(cn(b.def))}</span></div><div class="note">${t('points')}: ${fmt(b.defPts)}</div><div class="role">${t('defender')}</div><div class="s">${fmt(b.defDmg)}</div><div class="td">${t('top_damage')}: ${topLine(tp.def)}</div></div></div></div>`}
+const total=b=>(b.attDmg||0)+(b.defDmg||0), started=b=>Date.parse(b.startedAt)||0;
+function sortBattles(list,mode){const l=list.slice();
+ if(mode==='latest')l.sort((a,b)=>started(b)-started(a));else if(mode==='oldest')l.sort((a,b)=>started(a)-started(b));else if(mode==='top')l.sort((a,b)=>total(b)-total(a));
+ return l}
 const loader=()=>`<div class="loader">${t('loading')}</div>`;
 const badge=m=>m?`<span class="tag ${m}">${t(m)}</span>`:'—';
 function countrySelect(el,val,fn){el.innerHTML=`<option value="all">${t('all_countries')}</option>`+Object.values(CT).filter(c=>c.name).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');el.value=val;el.onchange=()=>fn(el.value)}
 function table(heads,rows){return `<div class="tw"><table><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.join('')}</table></div>`}
 
+const evCat=k=>/^alliance|^ally/.test(k)?'alliance':/^war/.test(k)?'war':/^battle/.test(k)?'battle':'gov';
+const TLC={alliance:['tl_alliances','#8b8bff'],war:['tl_wars','#ff5a5f'],battle:['tl_battles','#f5b942'],gov:['tl_gov','#3ecf8e']};
+function evText(e){const c=id=>`<b>${flag(cc(id))}${esc(cn(id))}</b>`;
+ const f=(k,o)=>t(k).replace(/\{(\w+)\}/g,(m,x)=>o[x]??'');
+ switch(e.k){
+  case 'alliance_join':case 'alliance_leave':return f(e.n?'ev_'+e.k:'ev_'+e.k+'0',{c:c(e.c),n:'<b>'+esc(e.n)+'</b>'});
+  case 'ally_new':case 'ally_end':case 'war_start':case 'war_end':return f('ev_'+e.k,{c:c(e.c),o:c(e.o)});
+  case 'gov_type':return f('ev_gov_type',{c:c(e.c),to:'<b>'+esc(I18N[lang][e.to]||e.to)+'</b>'});
+  case 'president':return f(e.u?'ev_president':'ev_president0',{c:c(e.c),u:'<b>'+esc(e.u)+'</b>'});
+  case 'battle_start':return `<a href="${gameLink(e.id)}" target="_blank" rel="noopener" style="color:inherit">${f('ev_battle_start',{c:c(e.a),o:c(e.d)})}</a>`;
+  case 'battle_end':return `<a href="${gameLink(e.id)}" target="_blank" rel="noopener" style="color:inherit">${f(e.w?'ev_battle_end_w':'ev_battle_end',{c:c(e.a),o:c(e.d),w:e.w?c(e.w):''})}</a>`;
+ }return ''}
+const dayKey=ts=>new Date(ts).toLocaleDateString('en-CA');
+function timeline(el,day,setDay){
+ const ev=(D.events&&D.events.events||[]).slice().sort((a,b)=>b.t-a.t);
+ if(!ev.length){el.innerHTML=`<div class="empty">${t('no_events')}</div>`;return}
+ const days=[...new Set(ev.map(e=>dayKey(e.t)))].slice(0,8);
+ if(!day||!days.includes(day))day=days[0];
+ const lab=(k,i)=>i===0&&k===dayKey(Date.now())?t('today'):k===dayKey(Date.now()-864e5)?t('yesterday'):new Date(k+'T12:00:00').toLocaleDateString(lang==='ar'?'ar':'en-GB',{weekday:'short',day:'numeric'});
+ let h=`<div class="tabs tl">${days.map((k,i)=>`<button class="tab ${k===day?'on':''}" data-d="${k}">${lab(k,i)}<br><small>${ev.filter(e=>dayKey(e.t)===k).length} ${t('events')}</small></button>`).join('')}</div>`;
+ const de=ev.filter(e=>dayKey(e.t)===day);
+ for(const [cat,[key,col]] of Object.entries(TLC)){const l=de.filter(e=>evCat(e.k)===cat);if(!l.length)continue;
+  h+=`<div class="tlh" style="--c:${col}"><i></i>${t(key)} <span>${l.length}</span></div>`+l.slice(0,15).map(e=>`<div class="tle"><span>${evText(e)}</span><time>${new Date(e.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</time></div>`).join('')+(l.length>15?`<div class="note">+${l.length-15}</div>`:'')}
+ el.innerHTML=h;el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>setDay(b.dataset.d))}
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function fuzzy(list,q,max){q=q.toLowerCase().trim();if(!q)return[];const out=[];
+ for(const p of list){const n=p[1].toLowerCase();let s;const i=n.indexOf(q);
+  if(i===0)s=0;else if(i>0)s=1+i/100;else{let k=0;for(const ch of n){if(ch===q[k])k++;if(k===q.length)break}s=k===q.length?3:99}
+  if(s<99)out.push([s+n.length/1000,p])}
+ out.sort((a,b)=>a[0]-b[0]);
+ if(out.length<max&&q.length>=3){const seen=new Set(out.map(x=>x[1][0])),extra=[];
+  for(const p of list){if(seen.has(p[0]))continue;const n=p[1].toLowerCase(),d=lev(n.slice(0,q.length+1),q);if(d<=2)extra.push([10+d+n.length/1000,p]);if(extra.length>300)break}
+  extra.sort((a,b)=>a[0]-b[0]);out.push(...extra)}
+ return out.slice(0,max).map(x=>x[1])}
+
 const PAGES={
-home:{files:['battles','countries','libya'],render(){
- const el=$('#battles');const b=D.battles;
+home:{files:['battles','countries','libya','events'],day:null,render(){
+ const el=$('#battles'),b=D.battles;
  $('#stats').innerHTML=[['st_countries',Object.keys(CT).length],['st_battles',b&&b.battles.length],['st_libya',D.libya&&D.libya.citizens]].map(([k,v])=>`<div class="stat"><b>${fmt(v)}</b><span>${t(k)}</span></div>`).join('');
- if(!b){el.innerHTML=loader();return}
- const l=b.battles.slice().sort((x,y)=>(y.attDmg+y.defDmg)-(x.attDmg+x.defDmg)).slice(0,4);
- el.innerHTML=l.length?l.map(x=>battleCard(x,mine())).join(''):`<div class="empty">${t('no_battles')}</div>`}},
-battles:{files:['battles','countries'],sel:null,render(){
- const el=$('#battles'),sl=$('#sel');if(!D.battles){el.innerHTML=loader();return}
- if(this.sel===null)this.sel=mine();
- if(!sl.dataset.init||sl.dataset.lang!==lang){countrySelect(sl,this.sel,v=>{this.sel=v;this.render()});sl.dataset.init=1;sl.dataset.lang=lang}
- const only=$('#only');only.checked=this.only!==false;only.onchange=()=>{this.only=only.checked;this.render()};
- lastShowAll=!(this.only!==false);
- const l=filterBattles(D.battles.battles,this.sel);
- const ms=$('#mineb');ms.hidden=this.sel==='all'||this.sel===mine();ms.onclick=()=>{setMine(this.sel);this.render()};
- el.innerHTML=l.length?l.map(x=>battleCard(x,this.sel)).join(''):`<div class="empty">${t('no_battles')}</div>`}},
-countries:{files:['countries'],key:'active',q:'',render(){
+ if(!b){el.innerHTML=loader()}else{const l=sortBattles(b.battles,'top').slice(0,4);el.innerHTML=l.length?l.map(battleCard).join(''):`<div class="empty">${t('no_battles')}</div>`}
+ timeline($('#timeline'),this.day,d=>{this.day=d;this.render()})}},
+battles:{files:['battles','countries'],sort:'all',sel:'all',render(){
+ const el=$('#battles'),sl=$('#sel'),so=$('#sort');if(!D.battles){el.innerHTML=loader();return}
+ if(so.dataset.lang!==lang){so.innerHTML=['all','latest','oldest','top'].map(k=>`<option value="${k}">${t('sort_'+k)}</option>`).join('');so.value=this.sort;so.dataset.lang=lang;so.onchange=()=>{this.sort=so.value;this.render()}}
+ if(sl.dataset.lang!==lang||sl.options.length<2){countrySelect(sl,this.sel,v=>{this.sel=v;this.render()});sl.dataset.lang=lang}
+ let l=D.battles.battles;if(this.sel!=='all')l=l.filter(b=>b.att===this.sel||b.def===this.sel);
+ l=sortBattles(l,this.sort);
+ el.innerHTML=l.length?l.map(battleCard).join(''):`<div class="empty">${t('no_battles')}</div>`}},
+countries:{files:['countries'],key:'pop',q:'',render(){
  const el=$('#ctable');if(!D.countries){el.innerHTML=loader();return}
  const q=$('#q');if(!q.dataset.init){q.oninput=()=>{this.q=q.value.toLowerCase();this.render()};q.dataset.init=1}
- const K={active:c=>c.active,pop:c=>c.pop,dev:c=>c.dev,name:c=>c.name};
+ const rv=(c,k)=>c.ranks&&c.ranks[k]?c.ranks[k].v:null;
+ const K={pop:c=>c.active??c.pop,dev:c=>rv(c,'dev')??c.dev,weekly:c=>rv(c,'weekly'),total:c=>rv(c,'damage'),wealth:c=>rv(c,'wealth')};
  let l=Object.values(CT).filter(c=>c.name&&c.name.toLowerCase().includes(this.q));
  l.sort((a,b)=>this.key==='name'?a.name.localeCompare(b.name):(K[this.key](b)??-1)-(K[this.key](a)??-1));
- const th=(k,l)=>`<span class="s" data-k="${k}" style="cursor:pointer">${l}${this.key===k?' ▾':''}</span>`;
- el.innerHTML=table(['#',th('name',t('c_country')),th('active',t('c_active')),th('pop',t('c_pop')),th('dev',t('c_dev')),t('r_dev'),t('r_weekly'),t('r_wealth')],
-  l.map((c,i)=>`<tr><td class="rank">${i+1}</td><td>${cLink(c.id)}</td><td class="num">${fmt(c.active)}</td><td class="num">${fmt(c.pop)}</td><td class="num">${fmt(c.dev)}</td><td class="num">${c.ranks&&c.ranks.dev?'#'+fmt(c.ranks.dev.r):'—'}</td><td class="num">${c.ranks&&c.ranks.weekly?'#'+fmt(c.ranks.weekly.r):'—'}</td><td class="num">${c.ranks&&c.ranks.wealth?'#'+fmt(c.ranks.wealth.r):'—'}</td></tr>`));
+ const th=(k,x)=>`<span data-k="${k}" style="cursor:pointer">${x}${this.key===k?' ▾':''}</span>`;
+ el.innerHTML=table(['#',th('name',t('c_country')),th('pop',t('c_pop2')),th('dev',t('c_dev')),th('weekly',t('c_weekly')),th('total',t('c_total')),th('wealth',t('r_wealth'))],
+  l.map((c,i)=>`<tr><td class="rank">${i+1}</td><td>${cLink(c.id)}</td><td class="num">${fmt(K.pop(c))}</td><td class="num">${fmt(K.dev(c))}</td><td class="num">${fmt(K.weekly(c))}</td><td class="num">${fmt(K.total(c))}</td><td class="num">${fmt(K.wealth(c))}</td></tr>`));
  el.querySelectorAll('[data-k]').forEach(s=>s.onclick=()=>{this.key=s.dataset.k;this.render()})}},
 country:{files:['countries','battles'],render(){
  const el=$('#cdata');if(!D.countries){el.innerHTML=loader();return}
@@ -126,52 +164,41 @@ country:{files:['countries','battles'],render(){
  const tx=c.taxes||{};const who=p=>p&&p.name?uLink(p.id,p.name):t('none');
  $('#ctitle').innerHTML=flag(c.code)+esc(c.name);
  const bl=D.battles?D.battles.battles.filter(b=>b.att===id||b.def===id):[];
- el.innerHTML=`<div class="bar"><button id="setm">${t('set_mine')}</button></div><div class="grid g3">${st(fmt(c.active),t('c_active'))}${st(fmt(c.pop),t('c_pop'))}${st(fmt(c.dev),t('c_dev'))}${st(fmt(c.income),t('c_inc'))}${st(esc(I18N[lang][c.gov]||c.gov||'—'),t('c_gov'))}${st(c.unrest?fmt(c.unrest.bar)+' / '+fmt(c.unrest.max):'—',t('c_unrest'))}</div>
+ el.innerHTML=`<div class="grid g3">${st(fmt(c.active),t('c_active'))}${st(fmt(c.pop),t('c_pop'))}${st(fmt(c.dev),t('c_dev'))}${st(fmt(c.income),t('c_inc'))}${st(esc(I18N[lang][c.gov]||c.gov||'—'),t('c_gov'))}${st(c.unrest?fmt(c.unrest.bar)+' / '+fmt(c.unrest.max):'—',t('c_unrest'))}</div>
  <div class="box" style="margin-top:18px"><h2>${t('c_tax')}</h2><div class="grid g3">${st(fmt(tx.income)+'%',t('tax_income'))}${st(fmt(tx.market)+'%',t('tax_market'))}${st(fmt(tx.manager)+'%',t('tax_manager'))}</div></div>
  <div class="box"><h2>${t('c_ranks')}</h2><div class="grid g3">${rkv(c.ranks.dev,t('r_dev'))}${rkv(c.ranks.weekly,t('r_weekly'))}${rkv(c.ranks.wealth,t('r_wealth'))}${rkv(c.ranks.damage,t('r_damage'))}</div></div>
  <div class="box"><h2>${t('c_alliance')}</h2><div class="chips">${c.alliance&&c.alliance.name?`<span class="chip">${esc(c.alliance.name)}</span>`:`<span class="note">${t('none')}</span>`}</div>
  <h2 style="margin-top:14px">${t('c_allies')}</h2><div class="chips">${chips(c.allies)}</div><h2 style="margin-top:14px">${t('c_wars')}</h2><div class="chips">${chips(c.wars)}</div></div>
  <div class="box"><h2>${t('c_gov_t')}</h2><table><tr><td>${t('president')}</td><td>${who(c.president)}</td></tr><tr><td>${t('vice')}</td><td>${who(c.vice)}</td></tr>
  ${(c.ministers||[]).map(m=>`<tr><td>${esc(m.customTitle||I18N[lang][m.title]||m.title||'')}</td><td>${who(m)}</td></tr>`).join('')}<tr><td>${t('congress')}</td><td class="num">${fmt(c.congress)}</td></tr></table></div>
- <div class="box"><h2>${t('country_battles')}</h2>${bl.length?bl.map(b=>battleCard(b,id)).join(''):`<div class="empty">${t('no_battles')}</div>`}</div>`;
- $('#setm').onclick=()=>setMine(id)}},
-players:{files:['libya','rankings','countries'],tab:null,q:'',render(){
- const el=$('#ptable'),R=D.rankings;if(!D.libya&&!R){el.innerHTML=loader();return}
- const q=$('#q');if(!q.dataset.init){q.oninput=()=>{this.q=q.value.toLowerCase();this.render()};q.dataset.init=1}
- const lists=R?Object.keys(R.lists).filter(k=>k.startsWith('user')):[];
- if(!this.tab)this.tab=lists[0]||'libya';
- $('#ptabs').innerHTML=lists.concat('libya').map(k=>`<button class="tab ${this.tab===k?'on':''}" data-t="${k}">${k==='libya'?t('src_libya'):t('r_'+k)}</button>`).join('');
- document.querySelectorAll('#ptabs .tab').forEach(b=>b.onclick=()=>{this.tab=b.dataset.t;this.render()});
- if(this.q){ // search across Libyan citizens + every loaded ranking
-  const seen=new Map();
-  (D.libya?D.libya.players:[]).forEach(p=>seen.set(p.id,{id:p.id,name:p.name,src:'src_libya',level:p.level,mode:p.mode}));
-  lists.forEach(k=>R.lists[k].forEach(x=>{if(x.id&&!seen.has(x.id))seen.set(x.id,{id:x.id,name:x.name,src:'src_rank'})}));
-  const r=[...seen.values()].filter(p=>p.name&&p.name.toLowerCase().includes(this.q)).slice(0,60);
-  el.innerHTML=r.length?table([t('c_player'),t('c_level'),t('c_build'),t('c_source')],r.map(p=>`<tr><td>${uLink(p.id,p.name)}</td><td class="num">${fmt(p.level)}</td><td>${badge(p.mode)}</td><td>${t(p.src)}</td></tr>`)):`<div class="empty">${t('no_results')}</div>`;return}
- if(this.tab==='libya'){const l=(D.libya?D.libya.players:[]).slice().sort((a,b)=>b.totalDamage-a.totalDamage).slice(0,100);
-  el.innerHTML=l.length?table([t('c_rank'),t('c_player'),t('c_level'),t('c_build'),t('c_value')],l.map((p,i)=>`<tr><td class="rank">${i+1}</td><td>${uLink(p.id,p.name)}</td><td class="num">${fmt(p.level)}</td><td>${badge(p.mode)}</td><td class="num">${fmt(p.totalDamage)}</td></tr>`)):`<div class="empty">${t('empty_board')}</div>`;return}
- const l=R.lists[this.tab]||[];
- el.innerHTML=l.length?table([t('c_rank'),t('c_player'),t('c_value')],l.map((x,i)=>`<tr><td class="rank">${x.rank??i+1}</td><td>${uLink(x.id,x.name)}</td><td class="num">${fmt(x.value)}</td></tr>`)):`<div class="empty">${t('rank_unavail')}</div>`}},
-mus:{files:['libya','rankings'],render(){
- const el=$('#mtable');if(!D.libya&&!D.rankings){el.innerHTML=loader();return}
- const R=D.rankings,ml=R?Object.keys(R.lists).filter(k=>/Mu/.test(k)):[];
- const mu=id=>HEX.test(id||'')?`https://app.warera.io/mu/${id}`:'#';
- let h='';
- ml.forEach(k=>{const l=R.lists[k];h+=`<div class="box"><h2>${t('r_'+k)}</h2>${l.length?table([t('c_rank'),t('c_mu'),t('c_value')],l.map((x,i)=>`<tr><td class="rank">${x.rank??i+1}</td><td><a href="${mu(x.id)}" target="_blank" rel="noopener">${esc(x.name||x.id)}</a></td><td class="num">${fmt(x.value)}</td></tr>`)):`<div class="empty">${t('rank_unavail')}</div>`}</div>`});
- if(!ml.length)h+=`<div class="box"><div class="empty">${t('rank_unavail')}</div></div>`;
- const L=D.libya?D.libya.mu.slice().sort((a,b)=>b.dailyDamage-a.dailyDamage).slice(0,50):[];
- h+=`<div class="box"><h2>${t('mus_libya')}</h2>${table([t('c_rank'),t('c_mu'),t('c_members'),t('c_dmg_today')],L.map((x,i)=>`<tr><td class="rank">${i+1}</td><td><a href="${mu(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a></td><td class="num">${fmt(x.members)}</td><td class="num">${fmt(x.dailyDamage)}</td></tr>`))}</div>`;
- el.innerHTML=h}},
+ <div class="box"><h2>${t('country_battles')}</h2>${bl.length?sortBattles(bl,'top').map(battleCard).join(''):`<div class="empty">${t('no_battles')}</div>`}</div>`}},
+players:{files:['rankings','countries','libya'],tab:null,ord:'top',q:'',idx:null,loading:false,render(){
+ const el=$('#ptable'),R=D.rankings;if(!R){el.innerHTML=loader();return}
+ const q=$('#q');if(!q.dataset.init){q.oninput=()=>{this.q=q.value;this.render()};q.dataset.init=1}
+ const lists=Object.keys(R.lists).filter(k=>k.startsWith('user')&&R.lists[k].length);
+ if(!this.tab||!lists.includes(this.tab))this.tab=lists[0];
+ $('#ptabs').innerHTML=lists.map(k=>`<button class="tab ${this.tab===k?'on':''}" data-t="${k}">${t('r_'+k)}</button>`).join('')+`<span class="sp"></span><button class="tab ${this.ord==='top'?'on':''}" data-o="top">${t('ord_top')}</button><button class="tab ${this.ord==='low'?'on':''}" data-o="low">${t('ord_low')}</button>`;
+ document.querySelectorAll('#ptabs [data-t]').forEach(b=>b.onclick=()=>{this.tab=b.dataset.t;this.render()});
+ document.querySelectorAll('#ptabs [data-o]').forEach(b=>b.onclick=()=>{this.ord=b.dataset.o;this.render()});
+ if(this.q.trim()){
+  if(!this.idx){if(!this.loading){this.loading=true;fetch('data/players.json').then(r=>r.json()).then(j=>{this.idx=j.players||[];this.n=j.total;this.render()}).catch(()=>{this.idx=[];this.render()})}el.innerHTML=loader();return}
+  const lb=new Map((D.libya&&D.libya.players||[]).map(p=>[p.id,p]));
+  const r=fuzzy(this.idx,this.q,30);
+  el.innerHTML=(r.length?table([t('c_player'),t('c_country2'),t('c_level'),t('c_build')],r.map(([id,n,cid])=>{const p=lb.get(id);return `<tr><td>${uLink(id,n)}</td><td>${cLink(cid)}</td><td class="num">${p?fmt(p.level):'—'}</td><td>${p?badge(p.mode):'—'}</td></tr>`})):`<div class="empty">${t('no_results')}</div>`)+`<p class="note">${fmt(this.idx.length)} ${t('players_n')}</p>`;return}
+ let l=(R.lists[this.tab]||[]).slice().sort((a,b)=>this.ord==='top'?(b.value??-1)-(a.value??-1):(a.value??1e18)-(b.value??1e18));
+ el.innerHTML=l.length?table([t('c_rank'),t('c_player'),t('c_value')],l.map((x,i)=>`<tr><td class="rank">${i+1}</td><td>${uLink(x.id,x.name)}</td><td class="num">${fmt(x.value)}</td></tr>`)):`<div class="empty">${t('rank_unavail')}</div>`}},
 market:{files:['market'],render(){const d=D.market,el=$('#reco');if(!d){el.innerHTML=loader();return}
- const tb=r=>r.length?table([t('c_item'),t('c_price'),t('c_avg'),t('c_devn')],r.map(x=>`<tr><td>${esc(x.item)}</td><td class="num">${fmt(x.price)}</td><td class="num">${fmt(x.avg)}</td><td class="num">${(x.dev*100).toFixed(1)}%</td></tr>`)):`<div class="empty">—</div>`;
- el.innerHTML=(d.warming?`<p class="note">⏳ ${t('warming')}</p>`:'')+`<div class="grid g2"><div class="box"><h2>🟢 ${t('buy')}</h2>${tb(d.buy)}</div><div class="box"><h2>🔴 ${t('sell')}</h2>${tb(d.sell)}</div></div>`;
+ const mv=r=>r&&r.length?table([t('c_item'),t('c_price'),t('mk_change')],r.map(x=>`<tr><td>${esc(x.item)}</td><td class="num">${fmt(x.price)}</td><td class="num">${(x.change*100).toFixed(1)}%</td></tr>`)):`<div class="empty">—</div>`;
+ el.innerHTML=(d.hoursBack?`<p class="note">${t('mk_hours').replace('{h}',d.hoursBack)}</p>`:`<p class="note">⏳ ${t('mk_need')}</p>`)+
+  `<div class="grid g2"><div class="box"><h2>🟢 ${t('mk_up')}</h2>${mv(d.up)}</div><div class="box"><h2>🔴 ${t('mk_down')}</h2>${mv(d.down)}</div></div>`+
+  (d.traded&&d.traded.length?`<div class="box"><h2>${t('mk_traded')}</h2>${table([t('c_item'),t('c_qty')],d.traded.map(x=>`<tr><td>${esc(x.item)}</td><td class="num">${fmt(x.qty)}</td></tr>`))}</div>`:'');
  $('#allp').innerHTML=table([t('c_item'),t('c_price')],Object.entries(d.prices||{}).sort().map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${fmt(v)}</td></tr>`))}},
 libya:{files:['libya','battles','archive_ly','countries'],tab:'dmg',shown:20,render(){
- const el=$('#lbody');document.querySelectorAll('#ltabs .tab').forEach(b=>{b.classList.toggle('on',b.dataset.t===this.tab);b.onclick=()=>{this.tab=b.dataset.t;this.render()}});
+ const el=$('#lbody');document.querySelectorAll('#ltabs .tab').forEach(b=>{b.classList.toggle('on',b.dataset.t===this.tab);b.onclick=()=>{const y=scrollY;this.tab=b.dataset.t;this.render();scrollTo(0,y)}});
  const L=D.libya;
- if(this.tab==='lb'){if(!D.battles){el.innerHTML=loader();return}lastShowAll=false;
-  const l=filterBattles(D.battles.battles,LY).filter(b=>b.att===LY||b.def===LY||alliesOf(LY).has(b.att)||alliesOf(LY).has(b.def));
-  el.innerHTML=l.length?l.map(b=>battleCard(b,LY)).join(''):`<div class="empty">${t('no_battles')}</div>`;return}
+ if(this.tab==='lb'){if(!D.battles){el.innerHTML=loader();return}
+  const l=sortBattles(D.battles.battles.filter(b=>b.att===LY||b.def===LY),'top');
+  el.innerHTML=l.length?l.map(battleCard).join(''):`<div class="empty">${t('no_battles')}</div>`;return}
  if(this.tab==='ar'){const A=D.archive_ly;if(!A){el.innerHTML=loader();return}
   const rows=A.battles.slice(0,this.shown).map(b=>{const me=b.att===LY?'att':'def',opp=me==='att'?b.def:b.att;const won=b.wonBy?b.wonBy===(me==='att'?'attacker':'defender'):null;
    const lr=me==='att'?b.attWon:b.defWon,or=me==='att'?b.defWon:b.attWon,ld=me==='att'?b.attDmg:b.defDmg,od=me==='att'?b.defDmg:b.attDmg;
@@ -191,6 +218,7 @@ const GAL=['N3tiusR','VrCbXV4','VxVsXyk','qPyup0S','6N6nfT6','jVi31J2','z7nXSIp'
 
 function staticText(){
  const o=$('#overview');if(o)o.innerHTML=t('ov').map(([a,b])=>`<article class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></article>`).join('')}
+function fitBar(){const tb=$('.topbar');if(tb)document.documentElement.style.setProperty('--tb',tb.offsetHeight+'px')}
 function applyLang(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
@@ -198,8 +226,8 @@ function applyLang(){
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph)});
  const b=$('#lang');if(b)b.textContent=t('switch');
  const n=document.body.dataset.page;document.title=t('site')+' — '+t('nav_'+(n==='country'?'countries':n))
- staticText();if(window.PAGE)PAGE.render();if(lastStatus)setStatus(...lastStatus)}
+ staticText();fitBar();if(window.PAGE)PAGE.render();if(lastStatus)setStatus(...lastStatus)}
 document.addEventListener('DOMContentLoaded',()=>{
  const name=document.body.dataset.page;window.PAGE=PAGES[name]||{files:[],render(){}};
  $('#lang')?.addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('wh_lang',lang)}catch(e){}applyLang()});
- applyLang();if(PAGE.files.length)poll(PAGE)});
+ addEventListener('resize',fitBar);applyLang();if(PAGE.files.length)poll(PAGE)});
